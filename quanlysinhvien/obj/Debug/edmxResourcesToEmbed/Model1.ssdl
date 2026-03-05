@@ -1,0 +1,98 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="QuanLySinhVienDBModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+  <EntityType Name="Diems">
+    <Key>
+      <PropertyRef Name="MaDiem" />
+    </Key>
+    <Property Name="MaDiem" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="MaSV" Type="int" Nullable="false" />
+    <Property Name="MaMon" Type="int" Nullable="false" />
+    <Property Name="DiemGK" Type="float" />
+    <Property Name="DiemCK" Type="float" />
+  </EntityType>
+  <EntityType Name="Lops">
+    <Key>
+      <PropertyRef Name="MaLop" />
+    </Key>
+    <Property Name="MaLop" Type="int" Nullable="false" />
+    <Property Name="TenLop" Type="nvarchar" MaxLength="100" Nullable="false" />
+  </EntityType>
+  <EntityType Name="MonHocs">
+    <Key>
+      <PropertyRef Name="MaMon" />
+    </Key>
+    <Property Name="MaMon" Type="int" Nullable="false" />
+    <Property Name="TenMon" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="SoTinChi" Type="int" Nullable="false" />
+  </EntityType>
+  <EntityType Name="SinhViens">
+    <Key>
+      <PropertyRef Name="MaSV" />
+    </Key>
+    <Property Name="MaSV" Type="int" Nullable="false" />
+    <Property Name="TenSV" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="NgaySinh" Type="date" />
+    <Property Name="GioiTinh" Type="nvarchar" MaxLength="10" />
+    <Property Name="DiaChi" Type="nvarchar" MaxLength="200" />
+    <Property Name="Email" Type="nvarchar" MaxLength="100" />
+    <Property Name="MaLop" Type="int" />
+  </EntityType>
+  <Association Name="FK_Diems_MonHocs">
+    <End Role="MonHocs" Type="Self.MonHocs" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="Diems" Type="Self.Diems" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="MonHocs">
+        <PropertyRef Name="MaMon" />
+      </Principal>
+      <Dependent Role="Diems">
+        <PropertyRef Name="MaMon" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Diems_SinhViens">
+    <End Role="SinhViens" Type="Self.SinhViens" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="Diems" Type="Self.Diems" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="SinhViens">
+        <PropertyRef Name="MaSV" />
+      </Principal>
+      <Dependent Role="Diems">
+        <PropertyRef Name="MaSV" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_SinhViens_Lops">
+    <End Role="Lops" Type="Self.Lops" Multiplicity="0..1" />
+    <End Role="SinhViens" Type="Self.SinhViens" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Lops">
+        <PropertyRef Name="MaLop" />
+      </Principal>
+      <Dependent Role="SinhViens">
+        <PropertyRef Name="MaLop" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityContainer Name="QuanLySinhVienDBModelStoreContainer">
+    <EntitySet Name="Diems" EntityType="Self.Diems" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Lops" EntityType="Self.Lops" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="MonHocs" EntityType="Self.MonHocs" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="SinhViens" EntityType="Self.SinhViens" Schema="dbo" store:Type="Tables" />
+    <AssociationSet Name="FK_Diems_MonHocs" Association="Self.FK_Diems_MonHocs">
+      <End Role="MonHocs" EntitySet="MonHocs" />
+      <End Role="Diems" EntitySet="Diems" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Diems_SinhViens" Association="Self.FK_Diems_SinhViens">
+      <End Role="SinhViens" EntitySet="SinhViens" />
+      <End Role="Diems" EntitySet="Diems" />
+    </AssociationSet>
+    <AssociationSet Name="FK_SinhViens_Lops" Association="Self.FK_SinhViens_Lops">
+      <End Role="Lops" EntitySet="Lops" />
+      <End Role="SinhViens" EntitySet="SinhViens" />
+    </AssociationSet>
+  </EntityContainer>
+</Schema>

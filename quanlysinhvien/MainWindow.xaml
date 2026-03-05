@@ -1,0 +1,184 @@
+﻿<Window x:Class="quanlysinhvien.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:quanlysinhvien"
+        mc:Ignorable="d"
+        Title="Trang chính" Height="650" Width="1100"
+        WindowStartupLocation="CenterScreen"
+        Background="#F5F7FA">
+
+    <Window.Resources>
+        <!-- Menu Card Style -->
+        <Style x:Key="MenuCard" TargetType="Border">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="CornerRadius" Value="15"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Effect">
+                <Setter.Value>
+                    <DropShadowEffect BlurRadius="15" ShadowDepth="2" Opacity="0.1" Color="#000000"/>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Effect">
+                        <Setter.Value>
+                            <DropShadowEffect BlurRadius="25" ShadowDepth="5" Opacity="0.2" Color="#667eea"/>
+                        </Setter.Value>
+                    </Setter>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- Logout Button Style -->
+        <Style x:Key="LogoutButton" TargetType="Button">
+            <Setter Property="Background" Value="#ff6b6b"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border" Background="{TemplateBinding Background}" 
+                                CornerRadius="10" Padding="20,12">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#ee5a52"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0">
+            <Border.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                    <GradientStop Color="#667eea" Offset="0"/>
+                    <GradientStop Color="#764ba2" Offset="1"/>
+                </LinearGradientBrush>
+            </Border.Background>
+            
+            <Grid Margin="30,20">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                
+                <StackPanel>
+                    <TextBlock Text="📚 HỆ THỐNG QUẢN LÝ SINH VIÊN"
+                               FontSize="24" FontWeight="Bold" Foreground="White"/>
+                    <TextBlock Text="Chào mừng bạn đến với hệ thống quản lý"
+                               FontSize="14" Foreground="#FFFFFFAA" Margin="0,5,0,0"/>
+                </StackPanel>
+                
+                <Button Grid.Column="1" Content="🚪 Đăng xuất" 
+                        Style="{StaticResource LogoutButton}"
+                        Click="MenuDangXuat_Click" VerticalAlignment="Center"/>
+            </Grid>
+        </Border>
+
+        <!-- Content -->
+        <Grid Grid.Row="1" Margin="40,40,40,40">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <TextBlock Text="Chọn chức năng quản lý" FontSize="20" FontWeight="SemiBold" 
+                       Foreground="#333333" Margin="0,0,0,30"/>
+
+            <!-- Menu Cards -->
+            <UniformGrid Grid.Row="1" Columns="2" Rows="2">
+                <!-- Card 1: Quản lý Sinh viên -->
+                <Border Style="{StaticResource MenuCard}" Margin="10" MouseLeftButtonUp="MenuSinhVien_Click">
+                    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                        <Border Width="70" Height="70" CornerRadius="35" Margin="0,0,0,15">
+                            <Border.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                    <GradientStop Color="#667eea" Offset="0"/>
+                                    <GradientStop Color="#764ba2" Offset="1"/>
+                                </LinearGradientBrush>
+                            </Border.Background>
+                            <TextBlock Text="👨‍🎓" FontSize="32" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <TextBlock Text="Quản lý Sinh viên" FontSize="16" FontWeight="SemiBold" 
+                                   Foreground="#333333" HorizontalAlignment="Center"/>
+                        <TextBlock Text="Thêm, sửa, xóa sinh viên" FontSize="12" 
+                                   Foreground="#888888" HorizontalAlignment="Center" Margin="0,5,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Card 2: Quản lý Lớp -->
+                <Border Style="{StaticResource MenuCard}" Margin="10" MouseLeftButtonUp="MenuLop_Click">
+                    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                        <Border Width="70" Height="70" CornerRadius="35" Margin="0,0,0,15">
+                            <Border.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                    <GradientStop Color="#11998e" Offset="0"/>
+                                    <GradientStop Color="#38ef7d" Offset="1"/>
+                                </LinearGradientBrush>
+                            </Border.Background>
+                            <TextBlock Text="🏫" FontSize="32" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <TextBlock Text="Quản lý Lớp" FontSize="16" FontWeight="SemiBold" 
+                                   Foreground="#333333" HorizontalAlignment="Center"/>
+                        <TextBlock Text="Quản lý danh sách lớp học" FontSize="12" 
+                                   Foreground="#888888" HorizontalAlignment="Center" Margin="0,5,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Card 3: Quản lý Môn học -->
+                <Border Style="{StaticResource MenuCard}" Margin="10" MouseLeftButtonUp="MenuMonHoc_Click">
+                    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                        <Border Width="70" Height="70" CornerRadius="35" Margin="0,0,0,15">
+                            <Border.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                    <GradientStop Color="#f093fb" Offset="0"/>
+                                    <GradientStop Color="#f5576c" Offset="1"/>
+                                </LinearGradientBrush>
+                            </Border.Background>
+                            <TextBlock Text="📖" FontSize="32" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <TextBlock Text="Quản lý Môn học" FontSize="16" FontWeight="SemiBold" 
+                                   Foreground="#333333" HorizontalAlignment="Center"/>
+                        <TextBlock Text="Thêm, sửa, xóa môn học" FontSize="12" 
+                                   Foreground="#888888" HorizontalAlignment="Center" Margin="0,5,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Card 5: Quản lý Điểm -->
+                <Border Style="{StaticResource MenuCard}" Margin="10" MouseLeftButtonUp="MenuDiem_Click">
+                    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                        <Border Width="70" Height="70" CornerRadius="35" Margin="0,0,0,15">
+                            <Border.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                    <GradientStop Color="#fa709a" Offset="0"/>
+                                    <GradientStop Color="#fee140" Offset="1"/>
+                                </LinearGradientBrush>
+                            </Border.Background>
+                            <TextBlock Text="📊" FontSize="32" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <TextBlock Text="Quản lý Điểm" FontSize="16" FontWeight="SemiBold" 
+                                   Foreground="#333333" HorizontalAlignment="Center"/>
+                        <TextBlock Text="Nhập và quản lý điểm số" FontSize="12" 
+                                   Foreground="#888888" HorizontalAlignment="Center" Margin="0,5,0,0"/>
+                    </StackPanel>
+                </Border>
+            </UniformGrid>
+        </Grid>
+    </Grid>
+</Window>

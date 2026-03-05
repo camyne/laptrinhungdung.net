@@ -1,0 +1,104 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="QuanLySinhVienDBModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+  <EntityType Name="SinhVien">
+    <Key>
+      <PropertyRef Name="MaSV" />
+    </Key>
+    <Property Name="MaSV" Type="Int32" Nullable="false" />
+    <Property Name="TenSV" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="NgaySinh" Type="DateTime" Precision="0" />
+    <Property Name="GioiTinh" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+    <Property Name="DiaChi" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+    <Property Name="Email" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="MaLop" Type="Int32" />
+    <NavigationProperty Name="Diems" Relationship="QuanLySinhVienDBModel.FK_Diems_SinhViens" FromRole="SinhVien" ToRole="Diem" />
+    <NavigationProperty Name="Lop" Relationship="QuanLySinhVienDBModel.FK_SinhViens_Lops" FromRole="SinhVien" ToRole="Lop" />
+  </EntityType>
+  <EntityContainer Name="QuanLySinhVienDBEntities" annotation:LazyLoadingEnabled="true">
+    <EntitySet Name="SinhViens" EntityType="Self.SinhVien" />
+    <EntitySet Name="Diems" EntityType="QuanLySinhVienDBModel.Diem" />
+    <EntitySet Name="Lops" EntityType="QuanLySinhVienDBModel.Lop" />
+    <EntitySet Name="MonHocs" EntityType="QuanLySinhVienDBModel.MonHoc" />
+    <AssociationSet Name="FK_Diems_MonHocs" Association="QuanLySinhVienDBModel.FK_Diems_MonHocs">
+      <End Role="MonHoc" EntitySet="MonHocs" />
+      <End Role="Diem" EntitySet="Diems" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Diems_SinhViens" Association="QuanLySinhVienDBModel.FK_Diems_SinhViens">
+      <End Role="SinhVien" EntitySet="SinhViens" />
+      <End Role="Diem" EntitySet="Diems" />
+    </AssociationSet>
+    <AssociationSet Name="FK_SinhViens_Lops" Association="QuanLySinhVienDBModel.FK_SinhViens_Lops">
+      <End Role="Lop" EntitySet="Lops" />
+      <End Role="SinhVien" EntitySet="SinhViens" />
+    </AssociationSet>
+  </EntityContainer>
+  <EntityType Name="Diem">
+    <Key>
+      <PropertyRef Name="MaDiem" />
+    </Key>
+    <Property Name="MaDiem" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="MaSV" Type="Int32" Nullable="false" />
+    <Property Name="MaMon" Type="Int32" Nullable="false" />
+    <Property Name="DiemGK" Type="Double" />
+    <Property Name="DiemCK" Type="Double" />
+    <NavigationProperty Name="MonHoc" Relationship="QuanLySinhVienDBModel.FK_Diems_MonHocs" FromRole="Diem" ToRole="MonHoc" />
+    <NavigationProperty Name="SinhVien" Relationship="QuanLySinhVienDBModel.FK_Diems_SinhViens" FromRole="Diem" ToRole="SinhVien" />
+  </EntityType>
+  <EntityType Name="Lop">
+    <Key>
+      <PropertyRef Name="MaLop" />
+    </Key>
+    <Property Name="MaLop" Type="Int32" Nullable="false" />
+    <Property Name="TenLop" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="SinhViens" Relationship="QuanLySinhVienDBModel.FK_SinhViens_Lops" FromRole="Lop" ToRole="SinhVien" />
+  </EntityType>
+  <EntityType Name="MonHoc">
+    <Key>
+      <PropertyRef Name="MaMon" />
+    </Key>
+    <Property Name="MaMon" Type="Int32" Nullable="false" />
+    <Property Name="TenMon" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="SoTinChi" Type="Int32" Nullable="false" />
+    <NavigationProperty Name="Diems" Relationship="QuanLySinhVienDBModel.FK_Diems_MonHocs" FromRole="MonHoc" ToRole="Diem" />
+  </EntityType>
+  <Association Name="FK_Diems_MonHocs">
+    <End Type="QuanLySinhVienDBModel.MonHoc" Role="MonHoc" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Type="QuanLySinhVienDBModel.Diem" Role="Diem" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="MonHoc">
+        <PropertyRef Name="MaMon" />
+      </Principal>
+      <Dependent Role="Diem">
+        <PropertyRef Name="MaMon" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Diems_SinhViens">
+    <End Type="QuanLySinhVienDBModel.SinhVien" Role="SinhVien" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Type="QuanLySinhVienDBModel.Diem" Role="Diem" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="SinhVien">
+        <PropertyRef Name="MaSV" />
+      </Principal>
+      <Dependent Role="Diem">
+        <PropertyRef Name="MaSV" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_SinhViens_Lops">
+    <End Type="QuanLySinhVienDBModel.Lop" Role="Lop" Multiplicity="0..1" />
+    <End Type="QuanLySinhVienDBModel.SinhVien" Role="SinhVien" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Lop">
+        <PropertyRef Name="MaLop" />
+      </Principal>
+      <Dependent Role="SinhVien">
+        <PropertyRef Name="MaLop" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+</Schema>

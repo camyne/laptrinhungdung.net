@@ -1,0 +1,4 @@
+﻿CREATE TABLE Khoa (
+    MaKhoa CHAR(10) PRIMARY KEY,
+    TenKhoa NVARCHAR(100) NOT NULL
+);
